@@ -1,0 +1,261 @@
+.offender-network {
+  position: fixed;
+  top: 120px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: #f6f7f9;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.offender-network--empty {
+  padding: 40px;
+  color: #5a6272;
+  font-family: 'Inter', sans-serif;
+}
+
+.offender-network__sidebar {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  flex: 0 0 300px;
+  background: #ffffff;
+  border-right: 1px solid #e2e5ea;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.offender-network__sidebar h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #1a2942;
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.offender-network__stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.offender-network__stat {
+  flex: 1;
+  background: #f6f7f9;
+  border: 1px solid #e2e5ea;
+  border-radius: 6px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.offender-network__stat--risk {
+  border-color: #e6b3ac;
+  background: #fbf1ef;
+}
+
+.offender-network__stat-value {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a2942;
+}
+
+.offender-network__stat--risk .offender-network__stat-value {
+  color: #c0392b;
+}
+
+.offender-network__stat-label {
+  display: block;
+  font-size: 10px;
+  color: #8a94a6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.offender-network__search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e5ea;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #1a2942;
+  outline: none;
+}
+
+.offender-network__search:focus {
+  border-color: #1a2942;
+}
+
+.offender-network__cluster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.offender-network__no-match {
+  font-size: 12px;
+  color: #8a94a6;
+  padding: 10px 2px;
+}
+
+.offender-network__cluster-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e5ea;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.offender-network__cluster-item:hover {
+  border-color: #1a2942;
+}
+
+.offender-network__cluster-item.is-selected {
+  background: #f0f2f6;
+  border-color: #1a2942;
+}
+
+.offender-network__cluster-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a2942;
+}
+
+.offender-network__cluster-meta {
+  font-size: 12px;
+  color: #5a6272;
+}
+
+.offender-network__risk-badge {
+  align-self: flex-start;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+  color: #fff;
+}
+
+.risk-high .offender-network__risk-badge,
+.offender-network__risk-badge.risk-high {
+  background: #c0392b;
+}
+.risk-medium .offender-network__risk-badge,
+.offender-network__risk-badge.risk-medium {
+  background: #d98c2b;
+}
+.risk-low .offender-network__risk-badge,
+.offender-network__risk-badge.risk-low {
+  background: #3c8a5c;
+}
+
+.offender-network__detail {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e5ea;
+  font-size: 12px;
+  color: #5a6272;
+}
+
+.offender-network__detail h4 {
+  margin: 0 0 6px;
+  color: #1a2942;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.offender-network__recenter-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: #1a2942;
+  color: #f6f7f9;
+  border: none;
+  border-radius: 5px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.offender-network__recenter-btn:hover {
+  background: #24365a;
+}
+
+/* --- Graph panel: explicit sizing so vis-network always has real
+   dimensions to measure on construction, plus a wrapper so the toolbar
+   sits above a canvas that reliably fills the remaining space. --- */
+
+.offender-network__graph-wrap {
+  flex: 1 1 auto;
+  min-width: 400px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fbfbfc;
+  overflow: hidden;
+}
+
+.offender-network__toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e2e5ea;
+  background: #ffffff;
+}
+
+.offender-network__legend {
+  display: flex;
+  gap: 14px;
+}
+
+.offender-network__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #5a6272;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.offender-network__legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.offender-network__legend-dot.risk-high { background: #c0392b; }
+.offender-network__legend-dot.risk-medium { background: #d98c2b; }
+.offender-network__legend-dot.risk-low { background: #3c8a5c; }
+
+.offender-network__graph {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  background: #fbfbfc;
+}
+
+.offender-network__debug-size {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: #8a94a6;
+  margin-left: 10px;
+}

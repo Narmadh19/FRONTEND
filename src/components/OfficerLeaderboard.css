@@ -1,0 +1,117 @@
+.officer-leaderboard {
+  padding: 24px 32px;
+  background: #f6f7f9;
+  font-family: 'Inter', sans-serif;
+  min-height: calc(100vh - 120px);
+}
+
+.officer-leaderboard--empty {
+  padding: 40px;
+  color: #5a6272;
+}
+
+.officer-leaderboard h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #1a2942;
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.officer-leaderboard__subtitle {
+  color: #5a6272;
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.officer-leaderboard__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.officer-leaderboard__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.officer-leaderboard__rank {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e2e5ea;
+  color: #5a6272;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.officer-leaderboard__rank.is-top {
+  background: #1a2942;
+  color: #f6f7f9;
+}
+
+.officer-leaderboard__main {
+  flex: 1;
+}
+
+.officer-leaderboard__name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.officer-leaderboard__name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: #1a2942;
+  font-size: 16px;
+}
+
+.officer-leaderboard__rate {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2942;
+}
+
+.officer-leaderboard__bar-track {
+  width: 100%;
+  height: 6px;
+  background: #eef0f3;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.officer-leaderboard__bar-fill {
+  height: 100%;
+  background: #3c8a5c;
+  border-radius: 3px;
+}
+
+.officer-leaderboard__meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #8a94a6;
+}
+
+.officer-leaderboard__top-category {
+  color: #5a6272;
+}

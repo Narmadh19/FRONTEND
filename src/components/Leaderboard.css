@@ -1,0 +1,160 @@
+.leaderboard {
+  padding: 24px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  max-width: 800px;
+}
+
+.leaderboard--empty {
+  padding: 40px;
+  color: var(--text-muted, #5a6272);
+}
+
+.leaderboard__header {
+  margin-bottom: 20px;
+}
+
+.leaderboard__header h2 {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  color: var(--navy, #1a2942);
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.leaderboard__subtitle {
+  font-size: 13px;
+  color: var(--text-muted, #5a6272);
+  margin: 0;
+}
+
+.leaderboard__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leaderboard__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--panel, #fff);
+  border: 1px solid var(--border, #e2e5ea);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.leaderboard__rank {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0f2f6;
+  color: var(--navy, #1a2942);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.leaderboard__rank--top {
+  background: var(--navy, #1a2942);
+  color: #fff;
+}
+
+.leaderboard__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.leaderboard__district-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.leaderboard__district {
+  font-weight: 600;
+  color: var(--navy, #1a2942);
+  font-size: 14px;
+}
+
+.leaderboard__badge {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.leaderboard__bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #eef0f3;
+  overflow: hidden;
+}
+
+.leaderboard__bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.leaderboard__stats {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.leaderboard__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.leaderboard__stat-value {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy, #1a2942);
+}
+
+.leaderboard__stat-label {
+  font-size: 10px;
+  color: var(--text-muted, #5a6272);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Add this to your existing Leaderboard.css — new toggle for District/Officer */
+
+.leaderboard__mode-toggle {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.leaderboard__mode-btn {
+  background: var(--panel, #ffffff);
+  border: 1px solid var(--border, #e2e5ea);
+  color: var(--text-muted, #5a6272);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.leaderboard__mode-btn:hover {
+  border-color: var(--navy, #1a2942);
+}
+
+.leaderboard__mode-btn.is-active {
+  background: var(--navy, #1a2942);
+  border-color: var(--navy, #1a2942);
+  color: #fff;
+}

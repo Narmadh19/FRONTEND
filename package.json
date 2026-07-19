@@ -2,11 +2,13 @@
   "name": "frontend_crimevision",
   "version": "0.1.0",
   "private": true,
+  "proxy": "http://localhost:1010",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^13.5.0",
+    "leaflet": "^1.9.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-scripts": "5.0.1",
