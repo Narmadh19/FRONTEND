@@ -59,6 +59,12 @@ export default function StatusBar({ lastUpdated, onRefresh, view, onViewChange }
         >
           Leaderboard
         </button>
+        <button
+  className={`tab-btn ${view === 'predictions' ? 'active' : ''}`}
+  onClick={() => onViewChange('predictions')}
+>
+  Predictions
+</button>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -85,6 +91,7 @@ export default function StatusBar({ lastUpdated, onRefresh, view, onViewChange }
         >
           Refresh
         </button>
+        
       </div>
     </header>
   );

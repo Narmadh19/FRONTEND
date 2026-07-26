@@ -6,6 +6,7 @@ import CrimeMap from './components/CrimeMap';
 import { crimeApi } from './api/client';
 import OffenderNetwork from './components/OffenderNetwork';
 import Leaderboard from './components/Leaderboard';
+import PredictiveRisk from './components/PredictiveRisk';
 
 export default function App() {
   const [view, setView] = useState('overview');
@@ -43,7 +44,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <StatusBar lastUpdated={lastUpdated} onRefresh={fetchData} view={view} onViewChange={setView} />
-      <main className={`app-main ${view === 'map' ? 'map-view' : ''}`}>
+      <main className={`app-main ${view !== 'overview' ? 'map-view' : ''}`}>
         {view === 'overview' && (
           <>
             <AlertsFeed alerts={alerts} loading={loading} error={error} />
@@ -59,6 +60,7 @@ export default function App() {
         {view === 'leaderboard' && (
           <Leaderboard />
         )}
+        {view === 'predictions' && <PredictiveRisk />}
       </main>
     </div>
   );

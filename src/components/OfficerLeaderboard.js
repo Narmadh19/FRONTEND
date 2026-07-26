@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { crimeApi } from '../api/client';
+import CaseListModal from './CaseListModal';
 import './OfficerLeaderboard.css';
 
 export default function OfficerLeaderboard() {
   const [officers, setOfficers] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedOfficer, setSelectedOfficer] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -63,11 +65,25 @@ export default function OfficerLeaderboard() {
                 <span>{o.casesClosed} closed</span>
                 <span>{o.casesOpen} open</span>
                 <span className="officer-leaderboard__top-category">most common: {o.topCategory}</span>
+                <span
+                  className="officer-leaderboard__view-cases"
+                  onClick={() => setSelectedOfficer({ id: o.officerId, name: o.officerName })}
+                >
+                  View Cases →
+                </span>
               </div>
             </div>
           </li>
         ))}
       </ul>
+
+      {selectedOfficer && (
+        <CaseListModal
+          officerId={selectedOfficer.id}
+          officerName={selectedOfficer.name}
+          onClose={() => setSelectedOfficer(null)}
+        />
+      )}
     </div>
   );
 }

@@ -1,0 +1,155 @@
+.predictive-risk--empty {
+  padding: 24px;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.predictive-risk__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.predictive-risk__card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid;
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(26,41,66,0.04);
+}
+
+.predictive-risk__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.predictive-risk__card-top h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.predictive-risk__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.predictive-risk__score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 10px 0 8px;
+}
+
+.predictive-risk__score {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--navy);
+  margin-right: 6px;
+}
+
+.predictive-risk__score-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.predictive-risk__trend {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.predictive-risk__trend--rising { color: #c1502e; }
+.predictive-risk__trend--falling { color: #1f8a55; }
+.predictive-risk__trend--stable { color: #64738c; }
+
+.predictive-risk__sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.predictive-risk__bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  opacity: 0.85;
+}
+
+.predictive-risk__explanation {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.predictive-risk__confidence {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin: 0;
+}
+
+.predictive-risk__card-top h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.predictive-risk__info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 10px;
+  color: var(--text-muted);
+  cursor: help;
+  outline: none;
+}
+
+.predictive-risk__tooltip {
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.predictive-risk__tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--navy);
+}
+
+.predictive-risk__info:hover .predictive-risk__tooltip,
+.predictive-risk__info:focus .predictive-risk__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
