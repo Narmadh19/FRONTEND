@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# CrimeVision-OS — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**CrimeVision-OS: AI-Powered Crime Investigation and Case Management System**
 
-## Available Scripts
+CrimeVision-OS is a web-based platform designed to assist law enforcement agencies in managing criminal investigations efficiently. It enables officers to record, monitor, analyze, and securely access crime-related information while supporting predictive analytics and role-based access control. The system aims to improve investigation workflows, maintain secure data access, and assist in decision-making.
 
-In the project directory, you can run:
+This repository contains the **frontend application** (React-based UI) for CrimeVision-OS.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Main Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Crime report management (Create, Read, Update, Delete) via the backend REST API
+- Officer-based role and access control
+- Case linking for related crime investigations
+- Predictive crime risk analysis dashboard
+- Secure access request and approval workflow
+- Access logging / audit trail views
+- Crime statistics dashboard
+- Responsive, React-based user interface
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Library:** React.js
+- **Languages:** JavaScript, HTML, CSS
+- **Deployment:** Zoho Catalyst Slate
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js (LTS recommended) and npm
+- The [CrimeVision-OS Backend](https://github.com/Narmadh19/Backend) running locally or deployed, since this app consumes its REST API
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Clone the repository
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/Narmadh19/FRONTEND.git
+cd FRONTEND
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Install dependencies
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+```
 
-## Learn More
+### 3. Configure the backend API URL
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Create a `.env` file in the project root pointing to your backend instance:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+REACT_APP_API_BASE_URL=http://localhost:1010
+```
 
-### Code Splitting
+(Replace with your deployed backend URL, e.g. the Zoho Catalyst AppSail endpoint, when not running locally.)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 4. Run the app in development mode
 
-### Analyzing the Bundle Size
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page reloads automatically as you make changes.
 
-### Making a Progressive Web App
+### 5. Build for production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm run build
+```
 
-### Advanced Configuration
+This bundles the app into the `build/` folder, optimized and minified for deployment.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## Backend Connection
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+This frontend communicates with the CrimeVision-OS backend REST API for crime records, officer data, predictive analytics, and access control. Make sure the backend is running and reachable, and that its CORS configuration includes this app's origin:
 
-### `npm run build` fails to minify
+```
+http://localhost:5173
+http://localhost:3000
+https://frontend-ynudovez.onslate.in
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Related Repository
+
+- Backend: [Narmadh19/Backend](https://github.com/Narmadh19/Backend)
+
+---
+
+## Deployment
+
+The frontend is deployed on **Zoho Catalyst Slate**, connecting to the backend deployed on **Zoho Catalyst AppSail**, with data stored in **Neon PostgreSQL**.
